@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Portofolio – Nama Kamu</title>
+<meta name="claude:search" content="Website portofolio pribadi untuk web developer, UI/UX designer, dan editor foto-video. Ada halaman beranda, tentang saya, proyek, skill dengan progress bar, dan form kontak. Fitur: mode gelap/terang, bahasa Indonesia/Inggris, efek mengetik, musik opsional, loading screen, unduh CV. Mirip template portofolio personal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load" role="status"><div class="ring"></div><b data-i18n="load">Memuat…</b></div>
+
+<header>
+ <div class="bar">
+  <a class="brand" href="#home">nama<b>.</b>kamu</a>
+  <nav aria-label="Menu">
+   <a href="#home" data-i18n="n1">Beranda</a><a href="#about" data-i18n="n2">Tentang</a><a href="#projects" data-i18n="n3">Proyek</a><a href="#skills" data-i18n="n4">Skill</a><a href="#contact" data-i18n="n5">Kontak</a>
+  </nav>
+  <div class="ctl">
+   <button id="bLang" aria-label="Bahasa / Language">EN</button>
+   <button id="bTheme" aria-label="Tema / Theme">🌙</button>
+   <button id="bMusic" aria-pressed="false" aria-label="Musik / Music">🎵</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+ <div class="rv">
+  <p data-i18n="hi">Halo, saya</p>
+  <h1>Nama Kamu</h1>
+  <div class="role"><span id="typed"></span><span class="caret"></span></div>
+  <p data-i18n="intro">Saya membuat website yang rapi, desain yang mudah dipakai, dan foto serta video yang enak dilihat. Senang mengubah ide jadi sesuatu yang nyata.</p>
+  <div class="btns">
+   <a class="btn p" href="#projects" data-i18n="cta1">Lihat Project</a>
+   <a class="btn s" href="#contact" data-i18n="cta2">Hubungi Saya</a>
+   <button class="btn s" id="bCV" data-i18n="cv">Unduh CV</button>
+  </div>
+ </div>
+ <button class="photo rv" id="photoBtn" aria-label="Ganti foto profil">
+  <img id="photo" alt="Foto profil" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23c9c6f7'/%3E%3Ccircle cx='100' cy='78' r='36' fill='%233D3BF3'/%3E%3Cpath d='M30 200c4-48 36-70 70-70s66 22 70 70z' fill='%233D3BF3'/%3E%3C/svg%3E">
+  <span data-i18n="chg">Klik untuk ganti foto</span>
+ </button>
+</section>
+
+<section id="about">
+ <h2 class="rv" data-i18n="n2">Tentang</h2>
+ <div class="grid2">
+  <div class="card rv"><h3 data-i18n="bio">Biodata</h3>
+   <dl><dt data-i18n="b1">Nama</dt><dd>Nama Lengkap Kamu</dd><dt data-i18n="b2">Lahir</dt><dd>Kota, 1 Januari 2003</dd><dt data-i18n="b3">Domisili</dt><dd>Indonesia</dd><dt data-i18n="b4">Fokus</dt><dd data-i18n="b4v">Web, desain, konten visual</dd></dl></div>
+  <div class="card rv"><h3 data-i18n="edu">Pendidikan</h3>
+   <ul class="edu"><li><b>S1 Teknik Informatika</b><br><small data-i18n="e1">Universitas Contoh · 2021–sekarang</small></li><li><b>SMA/SMK Contoh</b><br><small>2018–2021</small></li></ul></div>
+  <div class="card rv"><h3 data-i18n="hob">Hobi dan minat</h3>
+   <ul class="chips" id="hobbies"></ul></div>
+  <div class="card rv"><h3 data-i18n="exp">Pengalaman</h3>
+   <ul class="tl"><li><b data-i18n="x1">Freelance Web Designer</b><br><small>2024–sekarang</small></li><li><b data-i18n="x2">Magang UI/UX Designer</b><br><small>2023</small></li><li><b data-i18n="x3">Editor Video Lepas</b><br><small>2022</small></li></ul></div>
+ </div>
+</section>
+
+<section id="projects">
+ <h2 class="rv" data-i18n="n3">Proyek</h2>
+ <div class="projects" id="pj"></div>
+</section>
+
+<section id="skills">
+ <h2 class="rv" data-i18n="n4">Skill</h2>
+ <div class="skills" id="sk"></div>
+</section>
+
+<section id="contact">
+ <h2 class="rv" data-i18n="n5">Kontak</h2>
+ <div class="grid2">
+  <div class="links rv">
+   <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">💬 WhatsApp · +62 812-3456-7890</a>
+   <a href="https://instagram.com/usernamekamu" target="_blank" rel="noopener">📸 Instagram · @usernamekamu</a>
+   <a href="mailto:halo@namakamu.com">✉️ halo@namakamu.com</a>
+  </div>
+  <form class="card rv" id="form" novalidate>
+   <label><span data-i18n="f1">Nama</span><input id="fn" required autocomplete="name"></label>
+   <label><span data-i18n="f2">Email</span><input id="fe" type="email" required autocomplete="email"></label>
+   <label><span data-i18n="f3">Pesan</span><textarea id="fm" required></textarea></label>
+   <button class="btn p" type="submit" data-i18n="f4">Kirim pesan</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><span>© 2026 Nama Kamu</span><span>👁️ <span data-i18n="vis">Pengunjung</span>: <b id="vc">1</b></span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WA="6281234567890";
+const L={
+id:{load:"Memuat…",n1:"Beranda",n2:"Tentang",n3:"Proyek",n4:"Skill",n5:"Kontak",hi:"Halo, saya",
+intro:"Saya membuat website yang rapi, desain yang mudah dipakai, dan foto serta video yang enak dilihat. Senang mengubah ide jadi sesuatu yang nyata.",
+cta1:"Lihat Project",cta2:"Hubungi Saya",cv:"Unduh CV",chg:"Klik untuk ganti foto",bio:"Biodata",b1:"Nama",b2:"Lahir",b3:"Domisili",b4:"Fokus",b4v:"Web, desain, konten visual",
+edu:"Pendidikan",e1:"Universitas Contoh · 2021–sekarang",hob:"Hobi dan minat",exp:"Pengalaman",x1:"Freelance Web Designer",x2:"Magang UI/UX Designer",x3:"Editor Video Lepas",
+f1:"Nama",f2:"Email",f3:"Pesan",f4:"Kirim pesan",vis:"Pengunjung",
+roles:["Web Developer","UI/UX Designer","Editor Foto & Video"],
+hobbies:["Fotografi","Mendesain","Nonton film","Musik","Traveling","Gim"],
+proj:[["Toko Online Kopi","Website toko kopi lengkap dengan keranjang belanja dan halaman produk."],["Aplikasi Catatan","Desain UI/UX aplikasi catatan harian, dari riset sampai prototype."],["Video Profil Kampus","Pengambilan gambar dan editing video profil berdurasi 3 menit."],["Seri Foto Jalanan","Kumpulan foto jalanan yang diedit dengan nuansa hangat."]],
+sk:["HTML, CSS, JavaScript","UI/UX Design","Editing Foto","Editing Video"],view:"Lihat detail",
+cvTxt:"CV – Nama Kamu\nWeb Developer · UI/UX Designer · Editor Foto & Video\n\nEmail: halo@namakamu.com\nWhatsApp: +62 812-3456-7890\n\nPendidikan\n- S1 Teknik Informatika, Universitas Contoh (2021–sekarang)\n\nPengalaman\n- Freelance Web Designer (2024–sekarang)\n- Magang UI/UX Designer (2023)\n- Editor Video Lepas (2022)\n",
+tCV:"CV berhasil diunduh",tCVx:"Unduhan dibatalkan atau tidak tersedia",tSent:"Membuka WhatsApp untuk mengirim pesan…",tErr:"Isi nama, email yang valid, dan pesan dulu",tTheme:"Tema diganti",tLang:"Bahasa: Indonesia",tOn:"Musik menyala",tOff:"Musik dimatikan",tPh:"Foto profil diperbarui",tWel:"Selamat datang di portofolio saya 👋",tPj:"Detail proyek akan segera tersedia",
+msg:"Halo, saya {n} ({e}). {m}"},
+en:{load:"Loading…",n1:"Home",n2:"About",n3:"Projects",n4:"Skills",n5:"Contact",hi:"Hi, I’m",
+intro:"I build clean websites, easy-to-use designs, and photos and videos that look great. I love turning ideas into something real.",
+cta1:"View Projects",cta2:"Contact Me",cv:"Download CV",chg:"Click to change photo",bio:"Bio",b1:"Name",b2:"Born",b3:"Location",b4:"Focus",b4v:"Web, design, visual content",
+edu:"Education",e1:"Example University · 2021–present",hob:"Hobbies and interests",exp:"Experience",x1:"Freelance Web Designer",x2:"UI/UX Design Intern",x3:"Freelance Video Editor",
+f1:"Name",f2:"Email",f3:"Message",f4:"Send message",vis:"Visitors",
+roles:["Web Developer","UI/UX Designer","Photo & Video Editor"],
+hobbies:["Photography","Designing","Movies","Music","Traveling","Gaming"],
+proj:[["Coffee Online Store","A coffee shop website with a shopping cart and product pages."],["Notes App","UI/UX design for a daily notes app, from research to prototype."],["Campus Profile Video","Shooting and editing a 3-minute campus profile video."],["Street Photo Series","A set of street photos edited with a warm look."]],
+sk:["HTML, CSS, JavaScript","UI/UX Design","Photo Editing","Video Editing"],view:"View details",
+cvTxt:"CV – Nama Kamu\nWeb Developer · UI/UX Designer · Photo & Video Editor\n\nEmail: halo@namakamu.com\nWhatsApp: +62 812-3456-7890\n\nEducation\n- B.Sc. Informatics, Example University (2021–present)\n\nExperience\n- Freelance Web Designer (2024–present)\n- UI/UX Design Intern (2023)\n- Freelance Video Editor (2022)\n",
+tCV:"CV downloaded",tCVx:"Download cancelled or unavailable",tSent:"Opening WhatsApp to send your message…",tErr:"Please enter your name, a valid email, and a message",tTheme:"Theme changed",tLang:"Language: English",tOn:"Music on",tOff:"Music off",tPh:"Profile photo updated",tWel:"Welcome to my portfolio 👋",tPj:"Project details coming soon",
+msg:"Hi, I’m {n} ({e}). {m}"}};
+const COLORS=[["#3D3BF3","#8F6BFF"],["#FF6B57","#FFB36B"],["#0E9F8E","#5BD1A6"],["#C23A8C","#FF7AA8"]];
+const PCT=[85,75,80,70];
+const $=s=>document.querySelector(s);
+let lang="id",roleI=0,charI=0,del=false,tm;
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("show"),2600)}
+
+function render(){
+ const d=L[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const v=d[e.dataset.i18n];if(v)e.textContent=v});
+ $("#hobbies").innerHTML=d.hobbies.map(h=>"<li>"+h+"</li>").join("");
+ $("#pj").innerHTML=d.proj.map((p,i)=>`<article class="card proj rv on"><div class="cover" style="background:linear-gradient(135deg,${COLORS[i][0]},${COLORS[i][1]})">${p[0].charAt(0)}</div><div class="in"><h3>${p[0]}</h3><p>${p[1]}</p><button class="btn s" data-pj style="padding:.4rem 1rem;font-size:.9rem">${d.view}</button></div></article>`).join("");
+ $("#sk").innerHTML=d.sk.map((s,i)=>`<div class="sk rv on"><div class="row"><span>${s}</span><span>${PCT[i]}%</span></div><div class="track"><div class="fill" data-w="${PCT[i]}"></div></div></div>`).join("");
+ document.querySelectorAll(".fill").forEach(f=>{if(skShown)f.style.width=f.dataset.w+"%"});
+ $("#bLang").textContent=lang==="id"?"EN":"ID";
+}
+let skShown=false;
+function type(){
+ const r=L[lang].roles[roleI%L[lang].roles.length];
+ charI+=del?-1:1;$("#typed").textContent=r.slice(0,charI);
+ let w=del?40:90;
+ if(!del&&charI===r.length){del=true;w=1400}
+ else if(del&&charI===0){del=false;roleI++;w=350}
+ setTimeout(type,w);
+}
+
+/* scroll reveal + skill bars */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){skShown=true;document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%");o.disconnect()}},{threshold:.3}).observe($("#skills"));
+
+/* theme */
+function dark(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function setTheme(t){document.documentElement.dataset.theme=t;$("#bTheme").textContent=t==="dark"?"☀️":"🌙";st.set("pf_theme",t)}
+$("#bTheme").onclick=()=>{setTheme(dark()?"light":"dark");toast(L[lang].tTheme)};
+setTheme(st.get("pf_theme")||(dark()?"dark":"light"));
+
+$("#bLang").onclick=()=>{lang=lang==="id"?"en":"id";st.set("pf_lang",lang);roleI=0;charI=0;del=false;render();toast(L[lang].tLang)};
+lang=st.get("pf_lang")==="en"?"en":"id";
+
+/* photo */
+const pf=document.createElement("input");pf.type="file";pf.accept="image/*";
+$("#photoBtn").onclick=()=>pf.click();
+pf.onchange=()=>{const f=pf.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#photo").src=r.result;if(r.result.length<900000)st.set("pf_photo",r.result);toast(L[lang].tPh)};r.readAsDataURL(f)};
+const sp=st.get("pf_photo");if(sp)$("#photo").src=sp;
+
+/* visitor counter (per browser) */
+const n=(parseInt(st.get("pf_visits"))||0)+1;st.set("pf_visits",n);$("#vc").textContent=n;
+
+/* CV */
+$("#bCV").onclick=()=>{const a=document.createElement("a");a.href="CV.pdf";a.download="CV-Nama-Kamu.pdf";a.click();toast(L[lang].tCV)};
+
+/* form */
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ const n=$("#fn").value.trim(),m=$("#fe").value.trim(),t=$("#fm").value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){toast(L[lang].tErr);return}
+ const txt=L[lang].msg.replace("{n}",n).replace("{e}",m).replace("{m}",t);
+ const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(txt);a.target="_blank";a.rel="noopener";a.click();
+ toast(L[lang].tSent);e.target.reset();
+};
+document.addEventListener("click",e=>{if(e.target.closest("[data-pj]"))toast(L[lang].tPj)});
+
+/* music: soft generated chords, no external files */
+let ac,gain,loop,on=false;
+const CH=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
+function chord(i){CH[i%4].forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.5,ac.currentTime+1.2);g.gain.linearRampToValueAtTime(0,ac.currentTime+3.8);o.connect(g);g.connect(gain);o.start();o.stop(ac.currentTime+4)})}
+$("#bMusic").onclick=()=>{
+ on=!on;$("#bMusic").setAttribute("aria-pressed",on);
+ if(on){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!gain){gain=ac.createGain();gain.gain.value=.08;gain.connect(ac.destination)}let i=0;chord(i++);loop=setInterval(()=>chord(i++),3500);toast(L[lang].tOn)}
+ else{clearInterval(loop);toast(L[lang].tOff)}
+};
+
+/* init */
+render();type();
+window.addEventListener("load",()=>setTimeout(()=>{$("#load").classList.add("off");setTimeout(()=>toast(L[lang].tWel),600)},1100));
+</script>
+</body>
+</html>
